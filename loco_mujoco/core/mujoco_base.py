@@ -26,6 +26,8 @@ from loco_mujoco.core.visuals import MjvScene, MujocoViewer
 from importlib.resources import files
 from loco_mujoco.core.utils.mujoco import mj_jntid2qposid, mj_jntid2qvelid
 
+from loco_mujoco import PATH_TO_MODELS
+
 
 @struct.dataclass
 class AdditionalCarry:
@@ -83,7 +85,8 @@ class Mujoco:
         """
         Return absolute path to a model file inside loco-mujoco-models.
         """
-        return str(files("loco_mujoco_models").joinpath(*relative_parts))
+        #return str(files("loco_mujoco_models").joinpath(*relative_parts))
+        return (PATH_TO_MODELS.joinpath(*relative_parts)).as_posix()
 
     def __init__(self,
                  spec: Union[MjSpec, str],
